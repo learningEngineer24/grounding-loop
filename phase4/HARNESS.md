@@ -69,7 +69,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python run_harness.py --backend gemini --out traces_gemini.jsonl
 
 # Anthropic (paid)
-export ANTHROPIC_API_KEY=sk-ant-...
+export ANTHROPIC_API_KEY=<your-anthropic-key>
 .venv/bin/python run_harness.py --backend anthropic --out traces_anthropic.jsonl
 
 # smoke test, then score

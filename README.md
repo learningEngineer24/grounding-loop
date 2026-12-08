@@ -8,9 +8,7 @@ keeps answers honest, and drift machinery that catches the layer going
 stale. Small enough to hold in your head, real enough to produce genuine
 failures.
 
-Two write-ups tell the story: [Part 1: The Grounding Loop](WRITEUP_DRAFT_PART1.md)
-(phases 1–4, the measurement story) and [Part 2: Managing Drift](WRITEUP_DRAFT_PART2.md)
-(phase 5, the operations story). Both are drafts under review.
+The write-ups are published on [neboiwenofu.com](https://neboiwenofu.com/projects.html): [Part 1: A Semantic Layer You Can Evaluate](https://neboiwenofu.com/projects/grounding-loop.html), [Part 2: Managing Drift](https://neboiwenofu.com/projects/grounding-loop-managing-drift.html), [Part 3: What It Means for Your Organization](https://neboiwenofu.com/writings/grounding-loop-organization.html), and [Part 4: The Harness Is the Product](https://neboiwenofu.com/projects/grounding-loop-harness.html) (the 12-cell frontier-vs-cheap grid). The draft sources live in this repo as WRITEUP_DRAFT_PART1.md and WRITEUP_DRAFT_PART2.md.
 
 ## Results at a glance
 

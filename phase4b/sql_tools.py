@@ -3,7 +3,8 @@ The one tool of the Phase 4b no-layer agent: raw SQL against the warehouse.
 
 Read-only DuckDB connection; only SELECT (or WITH...SELECT) statements are
 executed. Anything else is refused — the agent is under test, not the
-database.
+database. File and URL reads (read_csv, read_text, https://...) are refused
+too: the agent reads the warehouse, not the filesystem.
 """
 from __future__ import annotations
 
@@ -20,6 +21,12 @@ DB_PATH = Path(os.environ.get("GROUNDING_DB", BASE.parent / "warehouse.duckdb"))
 _WRITE_PATTERNS = re.compile(
     r"\b(insert|update|delete|drop|create|alter|truncate|copy|attach|detach|"
     r"pragma|call|grant|revoke)\b", re.IGNORECASE)
+
+# DuckDB file/URL read functions are not covered by the write blocklist,
+# but they let a query read outside the warehouse (local files, remote URLs).
+_FILE_PATTERNS = re.compile(
+    r"\b(read_csv|read_parquet|read_json|read_ndjson|read_text|read_blob|"
+    r"read_file|st_read|glob|httpfs)\b|https?://", re.IGNORECASE)
 
 _con = None
 
@@ -38,6 +45,8 @@ def run_sql(sql: str) -> dict:
         return {"error": "only SELECT / WITH...SELECT statements are allowed"}
     if _WRITE_PATTERNS.search(sql):
         return {"error": "write/DDL statements are not allowed"}
+    if _FILE_PATTERNS.search(sql):
+        return {"error": "file and URL reads are not allowed"}
     try:
         con = _connect()
         cur = con.execute(sql)
